@@ -1,1 +1,123 @@
 /* You can add global styles to this file, and also import other style files */
+.list-container {
+  max-width: 860px;
+  margin: 60px auto;
+  padding: 0 24px;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.list-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  position: relative;
+}
+
+.list-header h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-top: 6px;
+}
+
+.btn-add {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 16px rgba(233,69,96,0.25);
+}
+
+.btn-add:hover {
+  background: #c73652;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(233,69,96,0.35);
+}
+
+.suggestion-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 4px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.suggestion-card:hover {
+  border-left-color: var(--accent);
+  transform: translateX(4px);
+  box-shadow: 0 8px 32px rgba(26,26,46,0.13);
+}
+
+.card-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.card-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.badge {
+  background: var(--surface2);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+}
+
+.badge.status {
+  background: #fff8e1;
+  color: #e6a817;
+  border-color: #f5d87a;
+}
+
+.btn-details {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--border);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.btn-details:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state p {
+  font-size: 1.1rem;
+  margin-top: 12px;
+}

@@ -1,6 +1,10 @@
-<p>suggestion-list works!</p>
 <h2>Suggestions</h2>
 
-<button [routerLink]="['/suggestions', 1]">
-  Details
-</button>
+<button [routerLink]="['/suggestions/add']">Ajouter suggestion</button>
+
+<ul>
+  <li *ngFor="let s of suggestions">
+    <strong>{{ s.titre }}</strong> — {{ s.categorie }} — {{ s.status }}
+    <button [routerLink]="['/suggestions', s.id]">Détails</button>
+  </li>
+</ul>>
