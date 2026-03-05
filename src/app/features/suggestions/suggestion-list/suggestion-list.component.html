@@ -1,10 +1,42 @@
-<h2>Suggestions</h2>
+<div class="page">
 
-<button [routerLink]="['/suggestions/add']">Ajouter suggestion</button>
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <h1 class="hero-title">Suggestions</h1>
+    <p class="hero-sub">Vos idées qui changent tout</p>
+    <button class="btn-add" [routerLink]="['/suggestions/add']">
+      <span class="btn-icon">＋</span> Ajouter une suggestion
+    </button>
+  </div>
 
-<ul>
-  <li *ngFor="let s of suggestions">
-    <strong>{{ s.titre }}</strong> — {{ s.categorie }} — {{ s.status }}
-    <button [routerLink]="['/suggestions', s.id]">Détails</button>
-  </li>
-</ul>>
+  <div class="list-section">
+    <div class="empty" *ngIf="suggestions.length === 0">
+      <p>Aucune suggestion pour le moment 👀</p>
+    </div>
+
+    <div class="card" *ngFor="let s of suggestions; let i = index" [style.--i]="i">
+      <div class="card-number">{{ (i + 1).toString().padStart(2, '0') }}</div>
+
+      <div class="card-body">
+        <h3 class="card-title">{{ s.titre }}</h3>
+        <div class="card-tags">
+          <span class="tag cat">{{ s.categorie }}</span>
+          <span class="tag status">{{ s.status }}</span>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-like" (click)="likesSuggestion(s)">
+          ❤️ {{ s.nbLikes }}
+        </button>
+        <button class="btn-details" [routerLink]="['/suggestions', s.id]">
+          Détails →
+        </button>
+        <button class="btn-delete" (click)="deleteSuggestion(s.id)">
+          🗑
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

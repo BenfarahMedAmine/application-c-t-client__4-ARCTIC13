@@ -19,7 +19,6 @@ import { SuggestionFormComponent } from './suggestion-form/suggestion-form.compo
     CommonModule,
     ReactiveFormsModule,
     SuggestionsRoutingModule
-    
   ]
 })
 export class SuggestionsModule { }

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { SuggestionService } from '../suggestion.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { SuggestionService } from '../../../core/services/suggestion.service';
 import { Suggestion } from '../../../models/suggestion';
 
 @Component({
@@ -14,12 +14,18 @@ export class SuggestionDetailsComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private suggestionService: SuggestionService
   ) {}
 
   ngOnInit(): void {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
-    const found = this.suggestionService.getSuggestions().find(s => s.id === this.id);
-    if (found) this.suggestion = found;
+    this.suggestionService.getSuggestionById(this.id).subscribe(data => {
+      this.suggestion = data;
+    });
+  }
+
+  goToUpdate(): void {
+    this.router.navigate(['/suggestions/edit', this.id]);
   }
 }

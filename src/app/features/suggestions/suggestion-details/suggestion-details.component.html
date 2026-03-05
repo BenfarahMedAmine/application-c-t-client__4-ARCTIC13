@@ -1,6 +1,49 @@
-<p>suggestion-details works!</p>
-<h3>Suggestion Details</h3>
-<p>ID: {{ id }}</p>
+<div class="page" *ngIf="suggestion; else notFound">
 
-<a routerLink="/suggestions">Back to list</a>
+  <div class="top-bar">
+    <a class="back-btn" routerLink="/suggestions">← Retour</a>
+    <span class="id-badge"># {{ suggestion.id.toString().padStart(3, '0') }}</span>
+  </div>
 
+  <div class="hero">
+    <div class="glow"></div>
+    <div class="label">SUGGESTION</div>
+    <h1 class="title">{{ suggestion.titre }}</h1>
+    <div class="tags">
+      <span class="tag cat">{{ suggestion.categorie }}</span>
+      <span class="tag status">{{ suggestion.status }}</span>
+    </div>
+  </div>
+
+  <div class="details-grid">
+    <div class="detail-card">
+      <div class="detail-icon">📝</div>
+      <div class="detail-label">Description</div>
+      <div class="detail-value">{{ suggestion.description }}</div>
+    </div>
+
+    <div class="detail-card small">
+      <div class="detail-icon">📅</div>
+      <div class="detail-label">Date</div>
+      <div class="detail-value">{{ suggestion.date }}</div>
+    </div>
+
+    <div class="detail-card small">
+      <div class="detail-icon">❤️</div>
+      <div class="detail-label">Likes</div>
+      <div class="detail-value likes">{{ suggestion.nbLikes }}</div>
+    </div>
+  </div>
+
+  <div class="update-bar">
+    <button class="btn-update" (click)="goToUpdate()">✏️ Modifier cette suggestion</button>
+  </div>
+
+</div>
+
+<ng-template #notFound>
+  <div class="not-found">
+    <p>Suggestion introuvable.</p>
+    <a routerLink="/suggestions">← Retour à la liste</a>
+  </div>
+</ng-template>

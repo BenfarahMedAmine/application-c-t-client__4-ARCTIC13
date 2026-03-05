@@ -1,25 +1,26 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { SuggestionService } from '../suggestion.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { SuggestionService } from '../../../core/services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-form',
   templateUrl: './suggestion-form.component.html',
   styleUrl: './suggestion-form.component.css'
 })
-export class SuggestionFormComponent {
+export class SuggestionFormComponent implements OnInit {
 
   categories = ['Technologie', 'Education', 'Santé', 'Environnement', 'Autre'];
-
   today = new Date().toISOString().split('T')[0];
-
   form: FormGroup;
+  isEditMode = false;
+  id!: number;
 
   constructor(
     private fb: FormBuilder,
     private suggestionService: SuggestionService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {
     this.form = this.fb.group({
       titre: ['', [
@@ -37,10 +38,20 @@ export class SuggestionFormComponent {
     });
   }
 
+  ngOnInit(): void {
+    this.id = Number(this.route.snapshot.params['id']);
+    if (this.id) {
+      this.isEditMode = true;
+      this.suggestionService.getSuggestionById(this.id).subscribe(data => {
+        this.form.patchValue(data);
+      });
+    }
+  }
+
   onSubmit(): void {
     if (this.form.valid) {
-      const newSuggestion = {
-        id: 0,
+      const suggestion = {
+        id: this.id || 0,
         titre: this.form.value.titre,
         description: this.form.value.description,
         categorie: this.form.value.categorie,
@@ -48,8 +59,16 @@ export class SuggestionFormComponent {
         status: 'en attente',
         nbLikes: 0
       };
-      this.suggestionService.addSuggestion(newSuggestion);
-      this.router.navigate(['/suggestions']);
+
+      if (this.isEditMode) {
+        this.suggestionService.updateSuggestion(this.id, suggestion).subscribe(() => {
+          this.router.navigate(['/suggestions']);
+        });
+      } else {
+        this.suggestionService.addSuggestion(suggestion).subscribe(() => {
+          this.router.navigate(['/suggestions']);
+        });
+      }
     }
   }
 }

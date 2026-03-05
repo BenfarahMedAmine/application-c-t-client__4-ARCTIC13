@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:host {
+  display: block;
+}
+
+.page {
+  min-height: 100vh;
+  background: #0a0a0f;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  padding: 80px 48px 60px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 80% at 10% 50%, rgba(233,69,96,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 20%, rgba(99,60,255,0.15) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 12vw, 10rem);
+  color: #fff;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  position: relative;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.15);
+}
+
+.hero-title::after {
+  content: 'SUGGESTIONS';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #e94560 0%, #a855f7 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  color: rgba(255,255,255,0.45);
+  font-size: 1rem;
+  margin-top: 16px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 36px;
+  background: #e94560;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.03em;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 30px rgba(233,69,96,0.4);
+}
+
+.btn-add::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+
+.btn-add:hover::before { transform: translateX(100%); }
+.btn-add:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 40px rgba(233,69,96,0.6);
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* ── LIST ── */
+.list-section {
+  padding: 0 48px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 32px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  cursor: pointer;
+  animation: slideIn 0.4s ease both;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.card:hover {
+  background: rgba(233,69,96,0.07);
+  border-color: rgba(233,69,96,0.3);
+  transform: translateX(8px);
+}
+
+.card-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: rgba(255,255,255,0.1);
+  min-width: 48px;
+  transition: color 0.2s;
+}
+
+.card:hover .card-number {
+  color: #e94560;
+}
+
+.card-body {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.card-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 3px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tag.cat {
+  background: rgba(99,60,255,0.2);
+  color: #a78bfa;
+  border: 1px solid rgba(99,60,255,0.3);
+}
+
+.tag.status {
+  background: rgba(245,166,35,0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245,166,35,0.25);
+}
+
+.btn-details {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: rgba(255,255,255,0.4);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-details:hover {
+  color: #e94560;
+  border-color: #e94560;
+  background: rgba(233,69,96,0.08);
+}
+
+.arrow {
+  transition: transform 0.2s;
+}
+
+.btn-details:hover .arrow {
+  transform: translateX(4px);
+}
+
+.empty {
+  text-align: center;
+  padding: 80px;
+  color: rgba(255,255,255,0.25);
+  font-size: 1.1rem;
+}
